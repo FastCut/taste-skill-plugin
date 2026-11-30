@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "taste-skill-plugin",
   "metadata": {
-    "description": "Repackaged third-party skills (taste-skill, imagegen-skills, img2threejs, web-design-guidelines, RampStack brand, juliobsz awwwards and jury) as Claude plugins, synced daily from the upstream repositories."
+    "description": "Repackaged third-party skills (taste-skill, imagegen-skills, img2threejs, web-design-guidelines, RampStack brand, juliobsz awwwards and jury, site-clone, oil-motion) as Claude plugins, synced daily from the upstream repositories."
   },
   "owner": {
     "name": "FastCut"
@@ -135,6 +135,45 @@
         "accessibility",
         "performance",
         "awwwards"
+      ]
+    },
+    {
+      "name": "site-clone",
+      "description": "site-clone by cth9191: point it at a URL, get a teardown and a verified near pixel-identical rebuild, including WebGL/shader effects (clone-site, dom-clone, remix-site, shader-extract).",
+      "version": "1.0.0-20260821193938.gf01d396",
+      "author": {
+        "name": "Chase Hannegan",
+        "url": "https://github.com/cth9191"
+      },
+      "source": "./site-clone",
+      "category": "design",
+      "homepage": "https://github.com/cth9191/site-clone",
+      "tags": [
+        "design",
+        "frontend",
+        "clone",
+        "teardown",
+        "webgl",
+        "playwright"
+      ]
+    },
+    {
+      "name": "oil-motion",
+      "description": "oil-motion by oil-oil: turn AI-generated or existing video and frame sequences into web animation driven by scroll, pointer, drag, touch or state (character turns, product teardowns, camera fly-throughs, one-take transitions).",
+      "version": "1.0.0-20261129155429.gac8e5a9",
+      "author": {
+        "name": "oil-oil",
+        "url": "https://github.com/oil-oil"
+      },
+      "source": "./oil-motion",
+      "category": "design",
+      "homepage": "https://github.com/oil-oil/oil-motion",
+      "tags": [
+        "design",
+        "animation",
+        "scroll",
+        "video",
+        "frontend"
       ]
     }
   ]

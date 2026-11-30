@@ -1,0 +1,13 @@
+{
+  "name": "site-clone",
+  "description": "site-clone by cth9191: point it at a URL, get a teardown and a verified near pixel-identical rebuild, including WebGL/shader effects (clone-site, dom-clone, remix-site, shader-extract).",
+  "version": "1.0.0-20260821193938.gf01d396",
+  "author": {
+    "name": "Chase Hannegan",
+    "url": "https://github.com/cth9191"
+  },
+  "homepage": "https://github.com/cth9191/site-clone",
+  "repository": "https://github.com/cth9191/site-clone",
+  "license": "MIT",
+  "skills": "./skills/"
+}

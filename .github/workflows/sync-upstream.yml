@@ -63,6 +63,20 @@ jobs:
       - name: Update awwwards and jury plugins
         run: bash scripts/sync-juliobsz.sh /tmp/upstream-juliobsz
 
+      - name: Fetch upstream site-clone
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/cth9191/site-clone.git /tmp/upstream-site-clone
+          git -C /tmp/upstream-site-clone sparse-checkout set --no-cone /skills/ /LICENSE
+
+      - name: Update site-clone plugin
+        run: bash scripts/sync-site-clone.sh /tmp/upstream-site-clone
+
+      - name: Fetch upstream oil-motion
+        run: git clone --depth 1 https://github.com/oil-oil/oil-motion.git /tmp/upstream-oil-motion
+
+      - name: Update oil-motion plugin
+        run: bash scripts/sync-oil-motion.sh /tmp/upstream-oil-motion
+
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
@@ -72,5 +86,5 @@ jobs:
             echo "No upstream changes"
             exit 0
           fi
-          git commit -m "Sync from upstream (taste-skill@$(cut -c1-7 .upstream-commit), imagegen-skills@$(cut -c1-7 .upstream-commit-imagegen), img2threejs@$(cut -d' ' -f1 .upstream-commit-img2threejs), web-design-guidelines@$(cut -c1-7 .upstream-commit-web-design-guidelines), rampstack-brand@$(cut -c1-7 .upstream-commit-brand), juliobsz@$(cut -c1-7 .upstream-commit-juliobsz))"
+          git commit -m "Sync from upstream (taste-skill@$(cut -c1-7 .upstream-commit), imagegen-skills@$(cut -c1-7 .upstream-commit-imagegen), img2threejs@$(cut -d' ' -f1 .upstream-commit-img2threejs), web-design-guidelines@$(cut -c1-7 .upstream-commit-web-design-guidelines), rampstack-brand@$(cut -c1-7 .upstream-commit-brand), juliobsz@$(cut -c1-7 .upstream-commit-juliobsz), site-clone@$(cut -c1-7 .upstream-commit-site-clone), oil-motion@$(cut -c1-7 .upstream-commit-oil-motion))"
           git push
