@@ -18,7 +18,7 @@ Skill content belongs to its authors: taste-skill and imagegen-skills by Leonxln
 
 ## Updates
 
-A GitHub Action (`.github/workflows/sync-upstream.yml`) runs daily, copies the latest skills from the upstream repositories (for img2threejs, the newest stable `vX.Y.Z` release tag; awwwards, jury, site-clone and oil-motion have no upstream versions, so theirs is built from the upstream commit time and hash), updates the versions and commits only when something changed. It can also be run by hand from the Actions tab. The `.upstream-commit*` files record where each plugin's content came from.
+A GitHub Action (`.github/workflows/sync-upstream.yml`) runs daily, copies the latest skills from the upstream repositories (for img2threejs, the newest stable `vX.Y.Z` release tag; awwwards, jury, site-clone and oil-motion have no upstream versions, so theirs is built from the upstream commit time and hash), updates the versions and commits only when something changed. Each upstream is synced on its own: if one fails, its half-finished changes are rolled back, the others are still committed, and the run is marked as failed so GitHub reports it. It can also be run by hand from the Actions tab. The `.upstream-commit*` files record where each plugin's content came from.
 
 ## Install
 

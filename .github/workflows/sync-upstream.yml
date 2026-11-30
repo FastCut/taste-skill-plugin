@@ -1,5 +1,10 @@
 name: Sync from upstream repositories
 
+# Each upstream is synced on its own: its fetch and update steps may fail
+# without stopping the others (continue-on-error), a failed update is rolled
+# back by scripts/run-isolated.sh, the syncs that worked are still committed,
+# and the last step then fails the run so the failure is reported.
+
 on:
   schedule:
     - cron: "17 4 * * *"
@@ -15,37 +20,59 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Fetch upstream skill
+        id: fetch_taste_skill
+        continue-on-error: true
         run: |
           git clone --depth 1 --filter=blob:none --sparse https://github.com/Leonxlnx/taste-skill.git /tmp/upstream
           git -C /tmp/upstream sparse-checkout set --no-cone /skills/taste-skill/ /.claude-plugin/marketplace.json /LICENSE
 
       - name: Update taste-skill plugin
-        run: bash scripts/sync-upstream.sh /tmp/upstream
+        id: sync_taste_skill
+        if: steps.fetch_taste_skill.outcome == 'success'
+        continue-on-error: true
+        run: bash scripts/run-isolated.sh bash scripts/sync-upstream.sh /tmp/upstream
 
       - name: Fetch upstream imagegen-skills
+        id: fetch_imagegen
+        continue-on-error: true
         run: git clone --depth 1 https://github.com/Leonxlnx/imagegen-skills.git /tmp/upstream-imagegen
 
       - name: Update imagegen-skills plugin
-        run: bash scripts/sync-imagegen.sh /tmp/upstream-imagegen
+        id: sync_imagegen
+        if: steps.fetch_imagegen.outcome == 'success'
+        continue-on-error: true
+        run: bash scripts/run-isolated.sh bash scripts/sync-imagegen.sh /tmp/upstream-imagegen
 
       - name: Fetch latest stable img2threejs release
+        id: fetch_img2threejs
+        continue-on-error: true
         run: |
           TAG=$(git ls-remote --tags --refs https://github.com/img2threejs/img2threejs.git 'v*' | sed 's#.*/##' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
           echo "IMG2_TAG=$TAG" >> "$GITHUB_ENV"
           git clone --depth 1 --branch "$TAG" https://github.com/img2threejs/img2threejs.git /tmp/upstream-img2threejs
 
       - name: Update img2threejs plugin
-        run: bash scripts/sync-img2threejs.sh /tmp/upstream-img2threejs "$IMG2_TAG"
+        id: sync_img2threejs
+        if: steps.fetch_img2threejs.outcome == 'success'
+        continue-on-error: true
+        run: bash scripts/run-isolated.sh bash scripts/sync-img2threejs.sh /tmp/upstream-img2threejs "$IMG2_TAG"
 
       - name: Fetch upstream web-design-guidelines
+        id: fetch_web_design_guidelines
+        continue-on-error: true
         run: |
           git clone --depth 1 --filter=blob:none --sparse https://github.com/vercel-labs/agent-skills.git /tmp/upstream-vercel
           git -C /tmp/upstream-vercel sparse-checkout set skills/web-design-guidelines
 
       - name: Update web-design-guidelines plugin
-        run: bash scripts/sync-web-design-guidelines.sh /tmp/upstream-vercel
+        id: sync_web_design_guidelines
+        if: steps.fetch_web_design_guidelines.outcome == 'success'
+        continue-on-error: true
+        run: bash scripts/run-isolated.sh bash scripts/sync-web-design-guidelines.sh /tmp/upstream-vercel
 
       - name: Fetch upstream RampStack brand skills
+        id: fetch_brand
+        continue-on-error: true
         run: |
           git clone --depth 1 --filter=blob:none --sparse https://github.com/rampstackco/claude-skills.git /tmp/upstream-rampstack
           git -C /tmp/upstream-rampstack sparse-checkout set --no-cone /.claude-plugin/plugin.json /LICENSE \
@@ -53,29 +80,47 @@ jobs:
             /skills/logo-design/ /skills/brand-style-guide/ /skills/brand-voice/
 
       - name: Update rampstack-brand plugin
-        run: bash scripts/sync-brand.sh /tmp/upstream-rampstack
+        id: sync_brand
+        if: steps.fetch_brand.outcome == 'success'
+        continue-on-error: true
+        run: bash scripts/run-isolated.sh bash scripts/sync-brand.sh /tmp/upstream-rampstack
 
       - name: Fetch upstream juliobsz skills
+        id: fetch_juliobsz
+        continue-on-error: true
         run: |
           git clone --depth 1 --filter=blob:none --sparse https://github.com/juliobsz/skills.git /tmp/upstream-juliobsz
           git -C /tmp/upstream-juliobsz sparse-checkout set --no-cone /awwwards/ /jury/ /LICENSE
 
       - name: Update awwwards and jury plugins
-        run: bash scripts/sync-juliobsz.sh /tmp/upstream-juliobsz
+        id: sync_juliobsz
+        if: steps.fetch_juliobsz.outcome == 'success'
+        continue-on-error: true
+        run: bash scripts/run-isolated.sh bash scripts/sync-juliobsz.sh /tmp/upstream-juliobsz
 
       - name: Fetch upstream site-clone
+        id: fetch_site_clone
+        continue-on-error: true
         run: |
           git clone --depth 1 --filter=blob:none --sparse https://github.com/cth9191/site-clone.git /tmp/upstream-site-clone
           git -C /tmp/upstream-site-clone sparse-checkout set --no-cone /skills/ /LICENSE
 
       - name: Update site-clone plugin
-        run: bash scripts/sync-site-clone.sh /tmp/upstream-site-clone
+        id: sync_site_clone
+        if: steps.fetch_site_clone.outcome == 'success'
+        continue-on-error: true
+        run: bash scripts/run-isolated.sh bash scripts/sync-site-clone.sh /tmp/upstream-site-clone
 
       - name: Fetch upstream oil-motion
+        id: fetch_oil_motion
+        continue-on-error: true
         run: git clone --depth 1 https://github.com/oil-oil/oil-motion.git /tmp/upstream-oil-motion
 
       - name: Update oil-motion plugin
-        run: bash scripts/sync-oil-motion.sh /tmp/upstream-oil-motion
+        id: sync_oil_motion
+        if: steps.fetch_oil_motion.outcome == 'success'
+        continue-on-error: true
+        run: bash scripts/run-isolated.sh bash scripts/sync-oil-motion.sh /tmp/upstream-oil-motion
 
       - name: Commit if changed
         run: |
@@ -88,3 +133,12 @@ jobs:
           fi
           git commit -m "Sync from upstream (taste-skill@$(cut -c1-7 .upstream-commit), imagegen-skills@$(cut -c1-7 .upstream-commit-imagegen), img2threejs@$(cut -d' ' -f1 .upstream-commit-img2threejs), web-design-guidelines@$(cut -c1-7 .upstream-commit-web-design-guidelines), rampstack-brand@$(cut -c1-7 .upstream-commit-brand), juliobsz@$(cut -c1-7 .upstream-commit-juliobsz), site-clone@$(cut -c1-7 .upstream-commit-site-clone), oil-motion@$(cut -c1-7 .upstream-commit-oil-motion))"
           git push
+
+      - name: Fail the run if any upstream failed
+        if: contains(steps.*.outcome, 'failure')
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        run: |
+          echo "$STEPS" | jq -r 'to_entries[] | select(.value.outcome == "failure") | "::error::Failed step: \(.key)"'
+          echo "The upstreams that synced were committed above. Fix the failed ones; they are retried on the next run."
+          exit 1
