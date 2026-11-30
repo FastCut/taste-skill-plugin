@@ -1,4 +1,4 @@
-name: Sync from Leonxlnx upstream repositories
+name: Sync from upstream repositories
 
 on:
   schedule:
@@ -55,6 +55,14 @@ jobs:
       - name: Update rampstack-brand plugin
         run: bash scripts/sync-brand.sh /tmp/upstream-rampstack
 
+      - name: Fetch upstream juliobsz skills
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/juliobsz/skills.git /tmp/upstream-juliobsz
+          git -C /tmp/upstream-juliobsz sparse-checkout set --no-cone /awwwards/ /jury/ /LICENSE
+
+      - name: Update awwwards and jury plugins
+        run: bash scripts/sync-juliobsz.sh /tmp/upstream-juliobsz
+
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
@@ -64,5 +72,5 @@ jobs:
             echo "No upstream changes"
             exit 0
           fi
-          git commit -m "Sync from upstream (taste-skill@$(cut -c1-7 .upstream-commit), imagegen-skills@$(cut -c1-7 .upstream-commit-imagegen), img2threejs@$(cut -d' ' -f1 .upstream-commit-img2threejs), web-design-guidelines@$(cut -c1-7 .upstream-commit-web-design-guidelines), rampstack-brand@$(cut -c1-7 .upstream-commit-brand))"
+          git commit -m "Sync from upstream (taste-skill@$(cut -c1-7 .upstream-commit), imagegen-skills@$(cut -c1-7 .upstream-commit-imagegen), img2threejs@$(cut -d' ' -f1 .upstream-commit-img2threejs), web-design-guidelines@$(cut -c1-7 .upstream-commit-web-design-guidelines), rampstack-brand@$(cut -c1-7 .upstream-commit-brand), juliobsz@$(cut -c1-7 .upstream-commit-juliobsz))"
           git push

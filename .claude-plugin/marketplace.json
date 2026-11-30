@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "taste-skill-plugin",
   "metadata": {
-    "description": "Repackaged third-party skills (taste-skill, imagegen-skills, img2threejs, web-design-guidelines, RampStack brand) as Claude plugins, synced daily from the upstream repositories."
+    "description": "Repackaged third-party skills (taste-skill, imagegen-skills, img2threejs, web-design-guidelines, RampStack brand, juliobsz awwwards and jury) as Claude plugins, synced daily from the upstream repositories."
   },
   "owner": {
     "name": "FastCut"
@@ -95,6 +95,46 @@
         "logo",
         "style-guide",
         "voice"
+      ]
+    },
+    {
+      "name": "awwwards",
+      "description": "Build award-caliber websites from a one-line prompt: concept, art direction, motion, WebGL and a real-browser QA loop.",
+      "version": "1.0.0-20261026153537.gadd880b",
+      "author": {
+        "name": "juliobsz",
+        "url": "https://github.com/juliobsz"
+      },
+      "source": "./awwwards",
+      "category": "design",
+      "homepage": "https://github.com/juliobsz/skills",
+      "tags": [
+        "design",
+        "web-design",
+        "frontend",
+        "gsap",
+        "webgl",
+        "awwwards"
+      ]
+    },
+    {
+      "name": "jury",
+      "description": "Score any website the way an Awwwards jury would: real-browser evidence, a blind critic, and a ranked fix list.",
+      "version": "1.0.0-20261026153537.gadd880b",
+      "author": {
+        "name": "juliobsz",
+        "url": "https://github.com/juliobsz"
+      },
+      "source": "./jury",
+      "category": "design",
+      "homepage": "https://github.com/juliobsz/skills",
+      "tags": [
+        "design",
+        "web-design",
+        "qa",
+        "accessibility",
+        "performance",
+        "awwwards"
       ]
     }
   ]

@@ -1,0 +1,13 @@
+{
+  "name": "awwwards",
+  "description": "Build award-caliber websites from a one-line prompt: concept, art direction, motion, WebGL and a real-browser QA loop.",
+  "version": "1.0.0-20261026153537.gadd880b",
+  "author": {
+    "name": "juliobsz",
+    "url": "https://github.com/juliobsz"
+  },
+  "homepage": "https://github.com/juliobsz/skills",
+  "repository": "https://github.com/juliobsz/skills",
+  "license": "MIT",
+  "skills": "./skills/"
+}

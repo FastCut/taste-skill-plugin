@@ -1,0 +1,13 @@
+{
+  "name": "jury",
+  "description": "Score any website the way an Awwwards jury would: real-browser evidence, a blind critic, and a ranked fix list.",
+  "version": "1.0.0-20261026153537.gadd880b",
+  "author": {
+    "name": "juliobsz",
+    "url": "https://github.com/juliobsz"
+  },
+  "homepage": "https://github.com/juliobsz/skills",
+  "repository": "https://github.com/juliobsz/skills",
+  "license": "MIT",
+  "skills": "./skills/"
+}

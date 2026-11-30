@@ -9,14 +9,16 @@ Third-party skills, repackaged as a Claude plugin marketplace so they can be add
 | `img2threejs` | `img2threejs/` | [img2threejs/img2threejs](https://github.com/img2threejs/img2threejs) (latest stable release) | img2threejs |
 | `web-design-guidelines` | `web-design-guidelines/` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) | web-design-guidelines |
 | `rampstack-brand` | `brand/` | [rampstackco/claude-skills](https://github.com/rampstackco/claude-skills) (selected skills) | brand-discovery, brand-ideation, brand-archetype-system, brand-identity, logo-design, brand-style-guide, brand-voice |
+| `awwwards` | `awwwards/` | [juliobsz/skills](https://github.com/juliobsz/skills) | awwwards |
+| `jury` | `jury/` | [juliobsz/skills](https://github.com/juliobsz/skills) | jury |
 
-Skill content belongs to its authors: taste-skill and imagegen-skills by Leonxlnx (MIT, see `LICENSE` and `imagegen/LICENSE`), img2threejs by img2threejs (Apache-2.0, see `img2threejs/LICENSE`), web-design-guidelines by Vercel (MIT, as stated in the vercel-labs/agent-skills README), brand skills by RampStack (MIT, see `brand/LICENSE`). Nothing in the skills is changed.
+Skill content belongs to its authors: taste-skill and imagegen-skills by Leonxlnx (MIT, see `LICENSE` and `imagegen/LICENSE`), img2threejs by img2threejs (Apache-2.0, see `img2threejs/LICENSE`), web-design-guidelines by Vercel (MIT, as stated in the vercel-labs/agent-skills README), brand skills by RampStack (MIT, see `brand/LICENSE`), awwwards and jury by juliobsz (MIT, see `awwwards/LICENSE` and `jury/LICENSE`). Nothing in the skills is changed.
 
 ## Updates
 
-A GitHub Action (`.github/workflows/sync-upstream.yml`) runs daily, copies the latest skills from the upstream repositories (for img2threejs, the newest stable `vX.Y.Z` release tag), updates the versions and commits only when something changed. It can also be run by hand from the Actions tab. The `.upstream-commit*` files record where each plugin's content came from.
+A GitHub Action (`.github/workflows/sync-upstream.yml`) runs daily, copies the latest skills from the upstream repositories (for img2threejs, the newest stable `vX.Y.Z` release tag; awwwards and jury have no upstream versions, so theirs is built from the upstream commit time and hash), updates the versions and commits only when something changed. It can also be run by hand from the Actions tab. The `.upstream-commit*` files record where each plugin's content came from.
 
 ## Install
 
 - Claude (chat and Claude Code via account sync): Customize → Plugins → Add → Add marketplace → `FastCut/taste-skill-plugin`, with Sync automatically on, then install the plugins.
-- Claude Code CLI: `/plugin marketplace add FastCut/taste-skill-plugin`, then `/plugin install taste-skill@taste-skill-plugin`, `/plugin install imagegen-skills@taste-skill-plugin`, `/plugin install img2threejs@taste-skill-plugin`, `/plugin install web-design-guidelines@taste-skill-plugin` and `/plugin install rampstack-brand@taste-skill-plugin`. img2threejs needs Python 3.10+ (stdlib only) on the machine that runs it.
+- Claude Code CLI: `/plugin marketplace add FastCut/taste-skill-plugin`, then `/plugin install taste-skill@taste-skill-plugin`, `/plugin install imagegen-skills@taste-skill-plugin`, `/plugin install img2threejs@taste-skill-plugin`, `/plugin install web-design-guidelines@taste-skill-plugin`, `/plugin install rampstack-brand@taste-skill-plugin`, `/plugin install awwwards@taste-skill-plugin` and `/plugin install jury@taste-skill-plugin`. img2threejs needs Python 3.10+ (stdlib only) on the machine that runs it; awwwards and jury need Node 20+ and install Playwright and axe-core when they first need them.
