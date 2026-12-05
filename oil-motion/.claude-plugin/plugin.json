@@ -1,7 +1,7 @@
 {
   "name": "oil-motion",
   "description": "oil-motion by oil-oil: turn AI-generated or existing video and frame sequences into web animation driven by scroll, pointer, drag, touch or state (character turns, product teardowns, camera fly-throughs, one-take transitions).",
-  "version": "1.0.0-20261129155429.gac8e5a9",
+  "version": "1.0.0-20261205122137.ge89f234",
   "author": {
     "name": "oil-oil",
     "url": "https://github.com/oil-oil"
