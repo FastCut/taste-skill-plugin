@@ -48,7 +48,7 @@
     {
       "name": "img2threejs",
       "description": "img2threejs: turn an object or character reference image into a quality-gated, animation-ready procedural Three.js model built in code.",
-      "version": "2.0.1",
+      "version": "2.5.0",
       "author": {
         "name": "img2threejs"
       },
